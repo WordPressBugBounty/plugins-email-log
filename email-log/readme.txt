@@ -3,8 +3,8 @@ Contributors: WebFactory
 Tags: email, log, log email, resend email, email log
 Requires PHP: 5.6
 Requires at least: 4.0
-Tested up to: 7.1
-Stable tag: 2.64
+Tested up to: 7.2
+Stable tag: 2.65
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -95,6 +95,9 @@ Meanwhile, I have added a hack to handle this condition in v1.7.3 of my plugin. 
 
 
 == Changelog ==
+= v2.65 – 2026-12-22 =
+- security fix
+
 = v2.64 – 2026-09-21 =
 - security fix
 

@@ -99,8 +99,33 @@ class LogListAction implements Loadie {
 				</div>
 
 				<div id="tabs-preview">
-					<?php echo wp_kses( $log_item['message'], $this->el_kses_allowed_html( 'post' ) ); ?>
-				</div>
+                    <?php
+                    $message = wp_kses(
+                        $log_item['message'],
+                        $this->el_kses_allowed_html( 'post' )
+                    );
+
+                    $document = '<!DOCTYPE html>
+                    <html>
+                    <head>
+                        <meta charset="UTF-8">
+                        <meta http-equiv="Content-Security-Policy"
+                            content="default-src \'none\';
+                                    style-src \'unsafe-inline\';
+                                    img-src data:;
+                                    base-uri \'none\';
+                                    form-action \'none\';">
+                    </head>
+                    <body>' . $message . '</body>
+                    </html>';
+                    ?>
+                    <iframe
+                        title="<?php esc_attr_e( 'Email Preview', 'email-log' ); ?>"
+                        sandbox=""
+                        srcdoc="<?php echo htmlspecialchars( $document, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', true ); ?>"
+                        style="width: 100%; height: 400px; border: 0;">
+                    </iframe>
+                </div>
 			</div>
 
 			<div id="view-message-footer">
@@ -108,7 +133,7 @@ class LogListAction implements Loadie {
 			</div>
 
 			<?php
-			\EmailLog\Core\EmailLog::wp_kses_wf(ob_get_clean());
+			ob_get_clean();
 		}
 
 		wp_die(); // this is required to return a proper result.
