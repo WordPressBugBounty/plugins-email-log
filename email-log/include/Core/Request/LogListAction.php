@@ -133,7 +133,7 @@ class LogListAction implements Loadie {
 			</div>
 
 			<?php
-			ob_get_clean();
+			echo ob_get_clean();
 		}
 
 		wp_die(); // this is required to return a proper result.

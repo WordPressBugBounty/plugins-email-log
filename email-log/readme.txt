@@ -4,7 +4,7 @@ Tags: email, log, log email, resend email, email log
 Requires PHP: 5.6
 Requires at least: 4.0
 Tested up to: 7.2
-Stable tag: 2.65
+Stable tag: 2.66
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -95,6 +95,9 @@ Meanwhile, I have added a hack to handle this condition in v1.7.3 of my plugin. 
 
 
 == Changelog ==
+= v2.66 – 2026-12-23 =
+- fixed email content now showing
+
 = v2.65 – 2026-12-22 =
 - security fix
 
